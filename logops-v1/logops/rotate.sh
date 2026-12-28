@@ -17,7 +17,7 @@ case "${1:-}" in
   *) echo "未知参数: $1" >&2; usage >&2; exit 2 ;;
 esac
 
-log() { printf '[%s] %s\n' "$(date '+%F %T')" "$*"; }
+log() { printf '[%s] %s\n' "$(date +%T)" "$*"; }
 
 KEEP_DAYS="${KEEP_DAYS:-7}"
 [[ "$KEEP_DAYS" =~ ^[1-9][0-9]*$ ]] || { echo "KEEP_DAYS 非法: $KEEP_DAYS" >&2; exit 2; }
@@ -28,3 +28,4 @@ before=$(find out -type f | wc -l)
 find out -type f -mtime +"$KEEP_DAYS" -print -delete
 after=$(find out -type f | wc -l)
 log "轮转完成: 删除 $((before - after)) 个超过 ${KEEP_DAYS} 天的文件，剩余 ${after} 个"
+
